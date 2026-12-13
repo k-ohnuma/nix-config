@@ -22,6 +22,7 @@ in
     # Core CLI utilities used across repos.
     awscli2
     codecommitPkgs.git-remote-codecommit
+    gh
     bat
     curl
     dnsutils
