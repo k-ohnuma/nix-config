@@ -8,10 +8,6 @@ let
   codecommitPkgs = import inputs.nixpkgs-codecommit {
     inherit system;
   };
-  treeSitterPkgs = import inputs.nixpkgs-tree-sitter {
-    inherit system;
-    config.allowUnfree = true;
-  };
 in
 {
   home.packages = with pkgs; [
@@ -50,7 +46,7 @@ in
     python3
     nodejs_26
     deno
-    treeSitterPkgs.tree-sitter
+    tree-sitter
     ngrok
     ffmpeg
     herdr
@@ -76,6 +72,7 @@ in
     # Document and image processing utilities.
     ghostscript
     imagemagick
+    mermaid-cli
     tectonic
   ];
 }

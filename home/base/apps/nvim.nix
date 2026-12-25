@@ -1,20 +1,13 @@
 {
   config,
-  inputs,
-  system,
+  pkgs,
   nixConfigRelativePath,
   ...
 }:
-let
-  neovimPkgs = import inputs.nixpkgs-neovim {
-    inherit system;
-    config.allowUnfree = true;
-  };
-in
 {
   programs.neovim = {
     enable = true;
-    package = neovimPkgs.neovim-unwrapped;
+    package = pkgs.neovim-unwrapped;
     withRuby = false;
     withPython3 = false;
     defaultEditor = true;
