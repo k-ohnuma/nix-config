@@ -7,16 +7,23 @@ return {
     end,
   },
   {
-    "nvim-treesitter/nvim-treesitter",
-    event = "VeryLazy",
-    config = function()
-      require("plugins.config.treesitter")
+    "yioneko/nvim-yati",
+    lazy = false,
+    init = function()
+      package.preload["nvim-yati"] = function()
+        return { init = function() end }
+      end
     end,
   },
   {
-    "yioneko/nvim-yati",
-    event = "VeryLazy",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    "nvim-treesitter/nvim-treesitter",
+    dependencies = { "yioneko/nvim-yati" },
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      require("plugins.config.treesitter")
+    end,
   },
   {
     "FotiadisM/tabset.nvim",
