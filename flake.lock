@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "claude-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797625748,
+        "narHash": "sha256-URuxIAZKCaFV7MkCvO2aEQgp2JZGwfwFx2S6+on+L1Y=",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "rev": "c9308d8f85c0dd11919e9c9620743e5246980241",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -150,6 +166,7 @@
     },
     "root": {
       "inputs": {
+        "claude-plugins": "claude-plugins",
         "haumea": "haumea",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",

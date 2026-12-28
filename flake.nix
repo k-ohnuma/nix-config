@@ -2,6 +2,10 @@
   description = "k-ohnuma's nix configuration";
 
   inputs = {
+    claude-plugins = {
+      url = "github:anthropics/claude-plugins-official";
+      flake = false;
+    };
     superpowers = {
       url = "github:obra/superpowers/v7.1.0";
       flake = false;
