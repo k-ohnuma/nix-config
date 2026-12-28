@@ -2,6 +2,10 @@
   description = "k-ohnuma's nix configuration";
 
   inputs = {
+    superpowers = {
+      url = "github:obra/superpowers/v7.1.0";
+      flake = false;
+    };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-25.11-darwin";
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
