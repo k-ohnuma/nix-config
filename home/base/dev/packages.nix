@@ -45,6 +45,7 @@ in
     uv
     python3
     nodejs_26
+    openspec
     deno
     tree-sitter
     ngrok
