@@ -19,6 +19,8 @@ in
 
   programs.claude-code = {
     enable = true;
+    settings.attribution.commit = "";
+    settings.attribution.pr = "";
     enableMcpIntegration = true;
     plugins = {
       superpowers = inputs.superpowers;
