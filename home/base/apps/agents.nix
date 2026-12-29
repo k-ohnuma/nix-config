@@ -5,6 +5,7 @@ let
 
   sharedSkills = {
     cross-review = libx.relativeToRoot "skills/cross-review";
+    develop-feature = libx.relativeToRoot "skills/develop-feature";
     herdr = inputs.herdr-src + "/skills/herdr";
     implement-feature = libx.relativeToRoot "skills/implement-feature";
     plan-feature = libx.relativeToRoot "skills/plan-feature";

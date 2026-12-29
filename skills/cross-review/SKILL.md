@@ -93,8 +93,10 @@ description: Herdrを利用して異なるAIエージェントによる独立レ
 ### 実行順序
 
 1. `--wait` を付けずに `herdr agent prompt <name> "<依頼文>"` で送信する。
-2. 進行役も同じ観点で独立にレビューし、結果を `coordinator.md` に保存する。
-3. 保存後に `herdr agent wait <name> --timeout 900000` で待機する。
+2. 直後に `herdr agent wait <name> --until working --timeout 30000` で、レビュアーが作業を始めたことを確認する。これを省くと、3の待機が作業開始前の `idle` で即座に終わり、未回答を回答済みと取り違える。
+   - `timeout` が返った場合はプロンプトを再送しない。`agent get` と `agent read` で状態と出力を確認する。すでに回答と完了マーカーがあれば5章に進み、なければ状況を記録して「レビュー未完了」として停止する。
+3. 進行役も同じ観点で独立にレビューし、結果を `coordinator.md` に保存する。
+4. 保存後に `herdr agent wait <name> --timeout 900000` で待機する。
 
 双方のレビューが完了するまで対象を変更しない。
 
@@ -150,6 +152,8 @@ description: Herdrを利用して異なるAIエージェントによる独立レ
 1. `herdr agent wait` が `timeout` を返した場合、プロンプトは再送しない。`agent get` と `agent read` で作業中であることを確認し、待機をやり直す。待機は合計3回（約45分）までとする。
 2. `blocked` やエラーの場合は、承認操作や再送をせず、状態と出力を記録して「レビュー未完了」として停止する。
 3. `herdr agent read <name> --source recent-unwrapped --lines 400` で回答を読む。取得できなければ `--lines` を増やす。
+   - レビュアーの画面が過去の位置にスクロールしていて最新の出力が読めない場合（Codexの「New activity」表示など）に限り、`agent get` で `idle` または `done` であることを確かめてから `herdr agent send-keys <name> esc` で最新の位置に戻し、読み直す。
+   - `working` の間、または状態が分からない間は `esc` などのキーを送らない。作業が中断される。
 4. 以下をすべて確認した場合に限り、取得完了とする。エージェントがidleであるだけでは完了とみなさない。
    - 完了マーカーが依頼文より後に出力されている
    - マーカーのレビューIDが今回のものと一致する
