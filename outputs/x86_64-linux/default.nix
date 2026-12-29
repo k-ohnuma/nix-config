@@ -11,13 +11,21 @@ let
     inputs = args;
   };
   dataWithoutPaths = builtins.attrValues data;
+
+  outputs = {
+    nixosConfigurations = lib.attrsets.mergeAttrsList (
+      map (it: it.nixosConfigurations or { }) dataWithoutPaths
+    );
+  };
 in
-{
+outputs
+// {
   inherit data;
 
-  nixosConfigurations = lib.attrsets.mergeAttrsList (
-    map (it: it.nixosConfigurations or { }) dataWithoutPaths
-  );
-
-  evalTests = { };
+  evalTests = haumea.lib.loadEvalTests {
+    src = ./tests;
+    inputs = args // {
+      inherit outputs;
+    };
+  };
 }

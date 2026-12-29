@@ -5,10 +5,7 @@
   ...
 }:
 {
-  wsl = {
-    enable = true;
-    defaultUser = userName;
-  };
+  imports = [ ../../base ];
 
   networking.hostName = hostName;
 
@@ -19,6 +16,4 @@
   };
 
   programs.fish.enable = true;
-
-  system.stateVersion = "26.05";
 }

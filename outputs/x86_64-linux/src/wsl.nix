@@ -12,8 +12,12 @@ let
   nixConfigRelativePath = "nix/nix-config";
 
   modules = {
-    nixos-modules = map libx.relativeToRoot [
-      "modules/nixos"
+    nixos-modules = [
+      inputs.nixos-wsl.nixosModules.default
+    ]
+    ++ map libx.relativeToRoot [
+      "modules/nixos/common"
+      "modules/nixos/wsl"
     ];
     home-modules = map libx.relativeToRoot [
       "home/hosts/wsl/${userName}.nix"
