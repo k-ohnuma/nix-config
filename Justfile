@@ -65,11 +65,13 @@ check:
   just --justfile "{{repo}}/Justfile" test
   just --justfile "{{repo}}/Justfile" eval-darwin
   just --justfile "{{repo}}/Justfile" eval-nixos
+  just --justfile "{{repo}}/Justfile" eval-nixos desktop
 
 ci-nixos:
   just --justfile "{{repo}}/Justfile" fmt-check
   just --justfile "{{repo}}/Justfile" test
   just --justfile "{{repo}}/Justfile" eval-nixos
+  just --justfile "{{repo}}/Justfile" eval-nixos desktop
   just --justfile "{{repo}}/Justfile" build-nixos
 
 ci-darwin:
@@ -100,3 +102,4 @@ doctor:
   @echo "fish: $$(command -v fish || true)"
   cd "{{repo}}" && {{nix_bin}} eval --raw ".#darwinConfigurations.{{default_host}}.system" >/dev/null && echo "darwin target ok: {{default_host}}"
   cd "{{repo}}" && {{nix_bin}} eval --raw ".#nixosConfigurations.{{default_nixos_host}}.config.system.build.toplevel.drvPath" >/dev/null && echo "nixos target ok: {{default_nixos_host}}"
+  cd "{{repo}}" && {{nix_bin}} eval --raw ".#nixosConfigurations.desktop.config.system.build.toplevel.drvPath" >/dev/null && echo "nixos target ok: desktop"
