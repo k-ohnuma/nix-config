@@ -6,6 +6,10 @@
       url = "github:anthropics/claude-plugins-official";
       flake = false;
     };
+    herdr-src = {
+      url = "github:herdrdev/herdr/v0.9.5";
+      flake = false;
+    };
     superpowers = {
       url = "github:obra/superpowers/v7.1.0";
       flake = false;

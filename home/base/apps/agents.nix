@@ -1,7 +1,12 @@
-{ inputs, ... }:
+{ inputs, libx, ... }:
 let
-  plugins = inputs.claude-plugins + "/plugins";
-  frontend = plugins + "/frontend-design";
+  claudePlugins = inputs.claude-plugins + "/plugins";
+  frontendDesign = claudePlugins + "/frontend-design";
+
+  sharedSkills = {
+    cross-review = libx.relativeToRoot "skills/cross-review";
+    herdr = inputs.herdr-src + "/skills/herdr";
+  };
 in
 {
   programs.mcp = {
@@ -12,20 +17,28 @@ in
   programs.codex = {
     enable = true;
     enableMcpIntegration = true;
-    skills.frontend-design = frontend + "/skills/frontend-design";
     mutableSettings = true;
+
+    skills = sharedSkills // {
+      frontend-design = frontendDesign + "/skills/frontend-design";
+    };
     plugins = [ inputs.superpowers ];
   };
 
   programs.claude-code = {
     enable = true;
-    settings.attribution.commit = "";
-    settings.attribution.pr = "";
     enableMcpIntegration = true;
+
+    settings.attribution = {
+      commit = "";
+      pr = "";
+    };
+
+    skills = sharedSkills;
     plugins = {
       superpowers = inputs.superpowers;
-      frontend-design = frontend;
-      code-review = plugins + "/code-review";
+      frontend-design = frontendDesign;
+      code-review = claudePlugins + "/code-review";
     };
   };
 }
