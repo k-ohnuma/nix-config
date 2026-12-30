@@ -23,12 +23,11 @@
   ...
 }:
 let
-  inherit (inputs) nixpkgs home-manager nixos-wsl;
+  inherit (inputs) nixpkgs home-manager;
 in
 nixpkgs.lib.nixosSystem {
   inherit system specialArgs;
   modules = [
-    nixos-wsl.nixosModules.default
     {
       nixpkgs.config.allowUnfree = true;
     }
